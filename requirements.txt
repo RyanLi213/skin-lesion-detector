@@ -15,7 +15,13 @@ onnxruntime==1.31.0
 onnxscript==0.7.2
 
 # ISIC archive downloads (`isic image download ...`)
-isic-cli==12.7.0
+# Workaround for upstream isic-cli 13.0.0 packaging bugs (resonant-cli-oauth-client missing on PyPI;
+# unpinned retryable-requests 1.0+ / django-s3-file-field-client 2.0+ break IsicCliSession).
+requests==2.34.2
+retryable-requests==0.1.2
+django-s3-file-field-client==1.1.0
+resonant-cli-oauth-client @ git+https://github.com/kitware-resonant/resonant-cli-oauth-client.git
+isic-cli==13.0.0
 
 # only used by scratch scripts (testFile.py)
 transformers==5.19.0
